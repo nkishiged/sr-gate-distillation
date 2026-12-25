@@ -1,0 +1,65 @@
+{
+  "run_mode": "full",
+  "protocol": "heldout",
+  "datasets": [
+    "ETTh1",
+    "ETTm2",
+    "Energy",
+    "Jena"
+  ],
+  "students": [
+    "DLinear",
+    "PatchTST",
+    "N-HiTS"
+  ],
+  "teachers": [
+    "EnsembleLOSO",
+    "Ridge",
+    "ClassicalELM",
+    "QELM"
+  ],
+  "seeds": [
+    42,
+    123,
+    2024
+  ],
+  "n_origins": 5,
+  "window": 96,
+  "horizon": 24,
+  "tau": [
+    0.5,
+    0.9
+  ],
+  "kd_weight": 0.3,
+  "fractions": [
+    0.08,
+    0.1,
+    0.1
+  ],
+  "margin": 0.05,
+  "ridge_grid": [
+    0.01,
+    0.1,
+    1.0,
+    10.0,
+    100.0,
+    1000.0
+  ],
+  "cfg": {
+    "hidden_dim": 128,
+    "batch_size": 256,
+    "max_points": 20000,
+    "epochs": 60,
+    "patience": 10,
+    "bootstrap": 5000
+  },
+  "plan": {
+    "status": "extension decided after the v4 results; criteria fixed before this run",
+    "E1_admission": "descriptive: share of qualification decisions where HardRejectSR admits the teacher, per teacher and dataset",
+    "E2_value": "HardRejectSR regret vs standalone < 0; one-sided Wilcoxon over dataset-origin blocks (seeds averaged), per (strong teacher, student), Holm over the 6 tests",
+    "E3_harm": "HardRejectSR relative regret vs standalone: one-sided bootstrap upper 95% bound < 5%, per (strong teacher, student)",
+    "E4_vs_valselect": "HardRejectSR minus ValSelect relative regret: one-sided bootstrap upper 95% bound < 5%, per (strong teacher, student)",
+    "dependence": "origins of one dataset are not independent datasets: per-dataset means are always reported next to the tests"
+  },
+  "frozen_utc": "2026-12-25T17:07:37Z"
+}
